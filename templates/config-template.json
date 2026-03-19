@@ -1,0 +1,98 @@
+{
+  "$schema": "./config-schema.json",
+  "description": "代码审查配置文件 - 放在项目根目录命名为 .code-review-config.json",
+
+  "exclude": [
+    "node_modules/**",
+    "dist/**",
+    "build/**",
+    "*.min.js",
+    "*.min.css",
+    "coverage/**",
+    ".git/**"
+  ],
+
+  "include": [
+    "src/**/*.{js,ts,jsx,tsx,vue,py,java,go,rs,c,cpp,h,hpp}"
+  ],
+
+  "severity": {
+    "error": true,
+    "warning": true,
+    "info": true,
+    "suggestion": true
+  },
+
+  "checks": {
+    "security": {
+      "enabled": true,
+      "rules": {
+        "sqlInjection": true,
+        "xss": true,
+        "hardcodedSecrets": true,
+        "insecureRandom": true,
+        "weakEncryption": true
+      }
+    },
+    "performance": {
+      "enabled": true,
+      "rules": {
+        "complexity": true,
+        "nestedLoops": true,
+        "inefficientAlgorithm": true,
+        "memoryLeak": true
+      }
+    },
+    "quality": {
+      "enabled": true,
+      "rules": {
+        "naming": true,
+        "duplication": true,
+        "complexity": true,
+        "comments": true
+      }
+    },
+    "logic": {
+      "enabled": true,
+      "rules": {
+        "nullCheck": true,
+        "errorHandling": true,
+        "asyncAwait": true,
+        "edgeCases": true
+      }
+    }
+  },
+
+  "thresholds": {
+    "maxComplexity": 10,
+    "maxFunctionLength": 50,
+    "maxLineLength": 120,
+    "maxParams": 5
+  },
+
+  "output": {
+    "format": "markdown",
+    "directory": "reviews",
+    "filename": "code-review-{timestamp}.md"
+  },
+
+  "frameworks": {
+    "vue": {
+      "enable": true,
+      "checkPropsValidation": true,
+      "checkLifecycle": true,
+      "checkReactivity": true
+    },
+    "react": {
+      "enable": true,
+      "checkHooks": true,
+      "checkPropsTypes": true,
+      "checkMemo": true
+    },
+    "typescript": {
+      "enable": true,
+      "checkTypes": true,
+      "checkNullHandling": true
+    }
+  }
+}
